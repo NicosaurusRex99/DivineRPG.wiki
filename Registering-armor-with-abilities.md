@@ -1,4 +1,4 @@
-Powered armor set gives you special ability you gain while wearnig full armor set.
+Powered armor set gives you special ability whilst the player is wearing full armor set.
 
 You can create your own armor sets.
 
@@ -23,12 +23,12 @@ At first you need to describe what player should wear to gain abilities. DivineR
     boolean isEquipped(PlayerEntity entity);
 
 
-It allows to customize armor set description, for example:
+It allows to customise armor set description, for example:
 
 * using any of possible helmets (pass an array with helmets to second method)
 * using partial armor set (pass null to any armor piece to ignore it)
 
-# Eqipped handler
+# Equipped handler
 After creating armor set description you can add _**IEquipped**_ handler called after wearing/taking off described armor set.
 
     /**
@@ -43,12 +43,12 @@ DivineAPI guarantees this call will be executed on _both sides_ and called once 
 Examples and tricks:
 * Flying ability should disable once when player took off armor
 * Speed up armor works with entity attributes and should disable speed increase after take off
-* Auto step is meaningless on serverside so it sholud executing on _client_ side
+* Auto step is meaningless on serverside so it should executing on _client_ side
 
 # Power abilities
 **_Power Abililties_** is the way to handle Forge events. For example, handling **LivingHurtEvent** can disable some types of damage for player.
 
-There are some amount of predefine armor abilities. All of them contains in **_divinerpg.api.armor.ArmorEvents.java_**.
+There are some predefined armor abilities. All of them are found at **_divinerpg.api.armor.ArmorEvents.java_**.
 
 Examples: 
 
@@ -71,7 +71,7 @@ Examples:
 For handling events use `IPowerAbility<T extends Event>`
 
      /**
-     * Called on event when player is full equipped.
+     * Called on event when player is fully equipped.
      *
      * @param event - Forge event
      */
@@ -86,7 +86,7 @@ Use `<T extends Event> IPoweredArmorSet addAbility(Class<T> clazz, IPowerAbility
 # Registry
 All power sets need register.
 
-Suscribe on registry event `RegistryEvent.Register<IPoweredArmorSet> e`. Than use interface implementations: **PoweredArmorSet** and **ArmorSet**. Additionally **PoweredArmorSet** extends ForgeRegistry object so don't forget to set regisrty name!
+Subscribe on registry event `RegistryEvent.Register<IPoweredArmorSet> e`. Than use interface implementations: **PoweredArmorSet** and **ArmorSet**. Additionally **PoweredArmorSet** extends ForgeRegistry object so don't forget to set registry name!
 
 # Detecting "Is-Wearing" status
 Every player tick Divine is checking wherever player armor inventory is changed. When actual changes are detected Divine posting own **IsEquippedEvent** event:
@@ -120,6 +120,6 @@ Every player tick Divine is checking wherever player armor inventory is changed.
         isEquipped = true;
     }
 
-By default Divine checks each one of armor piece. If player contains all described armor pieces + shield event sholud be confirmed and _**IEquipped**_ handler is called
+By default Divine checks each one of armor piece. If player contains all described armor pieces + shield event should be confirmed and _**IEquipped**_ handler is called
 
 So for custom wearing status subscribe on _**IsEquippedEvent**_
