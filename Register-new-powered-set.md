@@ -87,3 +87,39 @@ Use `<T extends Event> IPoweredArmorSet addAbility(Class<T> clazz, IPowerAbility
 All power sets need register.
 
 Suscribe on registry event `RegistryEvent.Register<IPoweredArmorSet> e`. Than use interface implementations: **PoweredArmorSet** and **ArmorSet**. Additionally **PoweredArmorSet** extends ForgeRegistry object so don't forget to set regisrty name!
+
+# Detecting "Is-Wearing" status
+Every player tick Divine is checking wherever player armor inventory is changed. When actual changes are detected Divine posting own **IsEquippedEvent** event:
+
+    private final IPoweredArmorSet armorSet;
+    private boolean isEquipped = false;
+
+    public IsEquippedEvent(PlayerEntity player, IPoweredArmorSet armorSet) {
+        super(player);
+        this.armorSet = armorSet;
+    }
+
+    /**
+     * Get current armor set description
+     */
+    public IPoweredArmorSet getArmorSet() {
+        return armorSet;
+    }
+
+    /**
+     * Is current set equipped on player
+     */
+    public boolean isEquipped() {
+        return isEquipped;
+    }
+
+    /**
+     * Call method when player is equipped in current Armor set
+     */
+    public void confirmEquipment() {
+        isEquipped = true;
+    }
+
+By default Divine checks each one of armor piece. If player contains all described armor pieces + shield event sholud be confirmed and _**IEquipped**_ handler is called
+
+So for custom wearing status subscribe on _**IsEquippedEvent**_
